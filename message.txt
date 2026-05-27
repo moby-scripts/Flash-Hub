@@ -1,0 +1,589 @@
+-- @thelastcoowner is a skid and a sad kid
+do
+
+local leakedbyatlanta_services1 = game:GetService("Players")
+local leakedbyatlanta_services2 = game:GetService("TweenService")
+local leakedbyatlanta_services3 = game:GetService("UserInputService")
+local leakedbyatlanta_services4 = game:GetService("RunService")
+local leakedbyatlanta_services5 = game:GetService("ProximityPromptService")
+local leakedbyatlanta_services6 = game:GetService("Stats")
+
+local leakedbyatlanta_player = leakedbyatlanta_services1.LocalPlayer
+local leakedbyatlanta_pgui = leakedbyatlanta_player:WaitForChild("PlayerGui")
+
+local leakedbyatlanta_old1 = leakedbyatlanta_pgui:FindFirstChild("WantedFlashMain_UI")
+if leakedbyatlanta_old1 then leakedbyatlanta_old1:Destroy() end
+local leakedbyatlanta_old2 = leakedbyatlanta_pgui:FindFirstChild("WantedFlashTP_UI")
+if leakedbyatlanta_old2 then leakedbyatlanta_old2:Destroy() end
+
+local leakedbyatlanta_gui = Instance.new("ScreenGui")
+leakedbyatlanta_gui.Name = "WantedFlashMain_UI"
+leakedbyatlanta_gui.ResetOnSpawn = false
+leakedbyatlanta_gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+leakedbyatlanta_gui.Parent = leakedbyatlanta_pgui
+
+local leakedbyatlanta_main = Instance.new("Frame")
+leakedbyatlanta_main.Name = "MainWindow"
+leakedbyatlanta_main.Size = UDim2.new(0, 280, 0, 270)
+leakedbyatlanta_main.Position = UDim2.new(0.5, -140, 0.5, -135)
+leakedbyatlanta_main.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+leakedbyatlanta_main.BorderSizePixel = 0
+leakedbyatlanta_main.ClipsDescendants = true
+leakedbyatlanta_main.Active = true
+leakedbyatlanta_main.Parent = leakedbyatlanta_gui
+
+Instance.new("UICorner", leakedbyatlanta_main).CornerRadius = UDim.new(0, 14)
+
+local leakedbyatlanta_stroke1 = Instance.new("UIStroke")
+leakedbyatlanta_stroke1.Thickness = 2.5
+leakedbyatlanta_stroke1.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+leakedbyatlanta_stroke1.Color = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_stroke1.Parent = leakedbyatlanta_main
+
+local leakedbyatlanta_grad1 = Instance.new("UIGradient")
+leakedbyatlanta_grad1.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(10, 10, 10)),
+    ColorSequenceKeypoint.new(0.25, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(10, 10, 10)),
+    ColorSequenceKeypoint.new(0.75, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 10, 10)),
+})
+leakedbyatlanta_grad1.Parent = leakedbyatlanta_stroke1
+
+local leakedbyatlanta_title = Instance.new("TextLabel")
+leakedbyatlanta_title.Name = "Title"
+leakedbyatlanta_title.Text = "WANTED FLASH"
+leakedbyatlanta_title.Font = Enum.Font.GothamBold
+leakedbyatlanta_title.TextSize = 18
+leakedbyatlanta_title.TextColor3 = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_title.Size = UDim2.new(1, 0, 0, 40)
+leakedbyatlanta_title.BackgroundTransparency = 1
+leakedbyatlanta_title.Parent = leakedbyatlanta_main
+
+local leakedbyatlanta_close = Instance.new("TextButton")
+leakedbyatlanta_close.Name = "CloseBtn"
+leakedbyatlanta_close.Text = "\xC3\x97"
+leakedbyatlanta_close.Font = Enum.Font.GothamBold
+leakedbyatlanta_close.TextSize = 20
+leakedbyatlanta_close.TextColor3 = Color3.fromRGB(240, 240, 240)
+leakedbyatlanta_close.Size = UDim2.new(0, 24, 0, 24)
+leakedbyatlanta_close.Position = UDim2.new(1, -34, 0, 8)
+leakedbyatlanta_close.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+leakedbyatlanta_close.BorderSizePixel = 0
+leakedbyatlanta_close.Parent = leakedbyatlanta_main
+
+Instance.new("UICorner", leakedbyatlanta_close).CornerRadius = UDim.new(0, 6)
+
+local leakedbyatlanta_closestroke = Instance.new("UIStroke")
+leakedbyatlanta_closestroke.Color = Color3.fromRGB(100, 100, 100)
+leakedbyatlanta_closestroke.Thickness = 1
+leakedbyatlanta_closestroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+leakedbyatlanta_closestroke.Parent = leakedbyatlanta_close
+
+local leakedbyatlanta_divider = Instance.new("Frame")
+leakedbyatlanta_divider.Name = "Divider"
+leakedbyatlanta_divider.Size = UDim2.new(0.9, 0, 0, 1)
+leakedbyatlanta_divider.Position = UDim2.new(0.05, 0, 0, 42)
+leakedbyatlanta_divider.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+leakedbyatlanta_divider.BorderSizePixel = 0
+leakedbyatlanta_divider.Parent = leakedbyatlanta_main
+
+local leakedbyatlanta_container = Instance.new("Frame")
+leakedbyatlanta_container.Name = "Container"
+leakedbyatlanta_container.Size = UDim2.new(1, 0, 1, -45)
+leakedbyatlanta_container.Position = UDim2.new(0, 0, 0, 45)
+leakedbyatlanta_container.BackgroundTransparency = 1
+leakedbyatlanta_container.Parent = leakedbyatlanta_main
+
+local leakedbyatlanta_layout = Instance.new("UIListLayout")
+leakedbyatlanta_layout.Padding = UDim.new(0, 8)
+leakedbyatlanta_layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+leakedbyatlanta_layout.SortOrder = Enum.SortOrder.LayoutOrder
+leakedbyatlanta_layout.Parent = leakedbyatlanta_container
+
+local function leakedbyatlanta_createtoggle(leakedbyatlanta_rowname, leakedbyatlanta_rowtext, leakedbyatlanta_roworder)
+    local leakedbyatlanta_state = false
+
+    local leakedbyatlanta_row = Instance.new("Frame")
+    leakedbyatlanta_row.Name = leakedbyatlanta_rowname
+    leakedbyatlanta_row.Size = UDim2.new(0.9, 0, 0, 38)
+    leakedbyatlanta_row.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    leakedbyatlanta_row.BorderSizePixel = 0
+    leakedbyatlanta_row.LayoutOrder = leakedbyatlanta_roworder
+    leakedbyatlanta_row.Parent = leakedbyatlanta_container
+
+    Instance.new("UICorner", leakedbyatlanta_row).CornerRadius = UDim.new(0, 8)
+
+    local leakedbyatlanta_lbl = Instance.new("TextLabel")
+    leakedbyatlanta_lbl.Text = leakedbyatlanta_rowtext
+    leakedbyatlanta_lbl.Font = Enum.Font.GothamBold
+    leakedbyatlanta_lbl.TextSize = 13
+    leakedbyatlanta_lbl.TextColor3 = Color3.fromRGB(230, 230, 230)
+    leakedbyatlanta_lbl.TextXAlignment = Enum.TextXAlignment.Left
+    leakedbyatlanta_lbl.Size = UDim2.new(0.7, 0, 1, 0)
+    leakedbyatlanta_lbl.Position = UDim2.new(0.05, 0, 0, 0)
+    leakedbyatlanta_lbl.BackgroundTransparency = 1
+    leakedbyatlanta_lbl.Parent = leakedbyatlanta_row
+
+    local leakedbyatlanta_togbtn = Instance.new("TextButton")
+    leakedbyatlanta_togbtn.Name = "TextButton"
+    leakedbyatlanta_togbtn.Text = ""
+    leakedbyatlanta_togbtn.Size = UDim2.new(0, 40, 0, 20)
+    leakedbyatlanta_togbtn.Position = UDim2.new(0.95, -40, 0.5, -10)
+    leakedbyatlanta_togbtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+    leakedbyatlanta_togbtn.BorderSizePixel = 0
+    leakedbyatlanta_togbtn.Parent = leakedbyatlanta_row
+
+    Instance.new("UICorner", leakedbyatlanta_togbtn).CornerRadius = UDim.new(1, 0)
+
+    local leakedbyatlanta_toggrad = Instance.new("UIGradient")
+    leakedbyatlanta_toggrad.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 25, 25)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(5, 5, 5)),
+    })
+    leakedbyatlanta_toggrad.Rotation = 90
+    leakedbyatlanta_toggrad.Parent = leakedbyatlanta_togbtn
+
+    local leakedbyatlanta_knob = Instance.new("Frame")
+    leakedbyatlanta_knob.Name = "Frame"
+    leakedbyatlanta_knob.Size = UDim2.new(0, 16, 0, 16)
+    leakedbyatlanta_knob.Position = UDim2.new(0, 2, 0, 2)
+    leakedbyatlanta_knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    leakedbyatlanta_knob.BorderSizePixel = 0
+    leakedbyatlanta_knob.Parent = leakedbyatlanta_togbtn
+
+    Instance.new("UICorner", leakedbyatlanta_knob).CornerRadius = UDim.new(1, 0)
+
+    leakedbyatlanta_togbtn.MouseButton1Click:Connect(function()
+        leakedbyatlanta_state = not leakedbyatlanta_state
+        if leakedbyatlanta_state then
+            leakedbyatlanta_services2:Create(leakedbyatlanta_knob, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                Position = UDim2.new(0, 22, 0, 2),
+                BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+            }):Play()
+            leakedbyatlanta_services2:Create(leakedbyatlanta_togbtn, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                BackgroundColor3 = Color3.fromRGB(80, 80, 80),
+            }):Play()
+            leakedbyatlanta_toggrad.Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(60, 60, 60)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 30, 30)),
+            })
+        else
+            leakedbyatlanta_services2:Create(leakedbyatlanta_knob, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                Position = UDim2.new(0, 2, 0, 2),
+                BackgroundColor3 = Color3.fromRGB(255, 255, 255),
+            }):Play()
+            leakedbyatlanta_services2:Create(leakedbyatlanta_togbtn, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                BackgroundColor3 = Color3.fromRGB(45, 45, 45),
+            }):Play()
+            leakedbyatlanta_toggrad.Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 25, 25)),
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(5, 5, 5)),
+            })
+        end
+    end)
+
+    return leakedbyatlanta_row, leakedbyatlanta_togbtn, leakedbyatlanta_knob, function() return leakedbyatlanta_state end
+end
+
+local _, _, _, leakedbyatlanta_potioncheck = leakedbyatlanta_createtoggle("AutoPotionRow", "Auto Giant Potion", 1)
+local _, _, _, leakedbyatlanta_flashcheck = leakedbyatlanta_createtoggle("AutoFlashRow", "Auto Flash", 2)
+
+local leakedbyatlanta_alignrow = Instance.new("Frame")
+leakedbyatlanta_alignrow.Name = "AutoAlignRow"
+leakedbyatlanta_alignrow.Size = UDim2.new(0.9, 0, 0, 40)
+leakedbyatlanta_alignrow.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+leakedbyatlanta_alignrow.BorderSizePixel = 0
+leakedbyatlanta_alignrow.LayoutOrder = 3
+leakedbyatlanta_alignrow.Parent = leakedbyatlanta_container
+
+Instance.new("UICorner", leakedbyatlanta_alignrow).CornerRadius = UDim.new(0, 8)
+
+local leakedbyatlanta_alignstroke = Instance.new("UIStroke")
+leakedbyatlanta_alignstroke.Color = Color3.fromRGB(140, 140, 140)
+leakedbyatlanta_alignstroke.Thickness = 1.2
+leakedbyatlanta_alignstroke.Parent = leakedbyatlanta_alignrow
+
+local leakedbyatlanta_alignbtn = Instance.new("TextButton")
+leakedbyatlanta_alignbtn.Name = "TextButton"
+leakedbyatlanta_alignbtn.Text = "Auto Align"
+leakedbyatlanta_alignbtn.Font = Enum.Font.GothamBold
+leakedbyatlanta_alignbtn.TextSize = 14
+leakedbyatlanta_alignbtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_alignbtn.Size = UDim2.new(1, 0, 1, 0)
+leakedbyatlanta_alignbtn.BackgroundTransparency = 1
+leakedbyatlanta_alignbtn.Parent = leakedbyatlanta_alignrow
+
+leakedbyatlanta_alignbtn.MouseButton1Click:Connect(function()
+    local leakedbyatlanta_cam = workspace.CurrentCamera
+    local leakedbyatlanta_root = leakedbyatlanta_player.Character and leakedbyatlanta_player.Character:FindFirstChild("HumanoidRootPart")
+    if not leakedbyatlanta_root then return end
+    local leakedbyatlanta_pos = leakedbyatlanta_root.Position + Vector3.new(0, 2, 0)
+    local leakedbyatlanta_face = leakedbyatlanta_root.CFrame.LookVector
+    local leakedbyatlanta_angle = CFrame.new(leakedbyatlanta_pos, leakedbyatlanta_pos + leakedbyatlanta_face) * CFrame.Angles(math.rad(45), 0, 0)
+    leakedbyatlanta_cam.CFrame = leakedbyatlanta_angle
+end)
+
+local leakedbyatlanta_sliderrow = Instance.new("Frame")
+leakedbyatlanta_sliderrow.Name = "SliderRow"
+leakedbyatlanta_sliderrow.Size = UDim2.new(0.9, 0, 0, 52)
+leakedbyatlanta_sliderrow.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+leakedbyatlanta_sliderrow.BorderSizePixel = 0
+leakedbyatlanta_sliderrow.LayoutOrder = 4
+leakedbyatlanta_sliderrow.Parent = leakedbyatlanta_container
+
+Instance.new("UICorner", leakedbyatlanta_sliderrow).CornerRadius = UDim.new(0, 8)
+
+local leakedbyatlanta_triglabel = Instance.new("TextLabel")
+leakedbyatlanta_triglabel.Text = "Trigger"
+leakedbyatlanta_triglabel.Font = Enum.Font.GothamBold
+leakedbyatlanta_triglabel.TextSize = 13
+leakedbyatlanta_triglabel.TextColor3 = Color3.fromRGB(230, 230, 230)
+leakedbyatlanta_triglabel.TextXAlignment = Enum.TextXAlignment.Left
+leakedbyatlanta_triglabel.Size = UDim2.new(0.5, 0, 0, 25)
+leakedbyatlanta_triglabel.Position = UDim2.new(0.05, 0, 0, 2)
+leakedbyatlanta_triglabel.BackgroundTransparency = 1
+leakedbyatlanta_triglabel.Parent = leakedbyatlanta_sliderrow
+
+local leakedbyatlanta_trigval = Instance.new("TextLabel")
+leakedbyatlanta_trigval.Name = "ValueLabel"
+leakedbyatlanta_trigval.Text = "91"
+leakedbyatlanta_trigval.Font = Enum.Font.GothamBold
+leakedbyatlanta_trigval.TextSize = 13
+leakedbyatlanta_trigval.TextColor3 = Color3.fromRGB(230, 230, 230)
+leakedbyatlanta_trigval.TextXAlignment = Enum.TextXAlignment.Right
+leakedbyatlanta_trigval.Size = UDim2.new(0.4, 0, 0, 25)
+leakedbyatlanta_trigval.Position = UDim2.new(0.55, 0, 0, 2)
+leakedbyatlanta_trigval.BackgroundTransparency = 1
+leakedbyatlanta_trigval.Parent = leakedbyatlanta_sliderrow
+
+local leakedbyatlanta_track = Instance.new("Frame")
+leakedbyatlanta_track.Name = "SliderTrack"
+leakedbyatlanta_track.Size = UDim2.new(0.9, 0, 0, 4)
+leakedbyatlanta_track.Position = UDim2.new(0.05, 0, 0, 36)
+leakedbyatlanta_track.BackgroundColor3 = Color3.fromRGB(75, 75, 75)
+leakedbyatlanta_track.BorderSizePixel = 0
+leakedbyatlanta_track.Parent = leakedbyatlanta_sliderrow
+
+Instance.new("UICorner", leakedbyatlanta_track).CornerRadius = UDim.new(1, 0)
+
+local leakedbyatlanta_thumb = Instance.new("TextButton")
+leakedbyatlanta_thumb.Name = "SliderThumb"
+leakedbyatlanta_thumb.Text = ""
+leakedbyatlanta_thumb.Size = UDim2.new(0, 20, 0, 20)
+leakedbyatlanta_thumb.Position = UDim2.new(0.91, -10, 0.5, -10)
+leakedbyatlanta_thumb.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_thumb.BorderSizePixel = 0
+leakedbyatlanta_thumb.Parent = leakedbyatlanta_track
+
+Instance.new("UICorner", leakedbyatlanta_thumb).CornerRadius = UDim.new(1, 0)
+
+local leakedbyatlanta_pct = 91
+local leakedbyatlanta_dragging = false
+local leakedbyatlanta_manual = false
+local leakedbyatlanta_bump = false
+local leakedbyatlanta_active = {}
+
+local function leakedbyatlanta_updateslider(leakedbyatlanta_v)
+    leakedbyatlanta_pct = math.clamp(math.floor(leakedbyatlanta_v), 0, 100)
+    leakedbyatlanta_trigval.Text = tostring(leakedbyatlanta_pct)
+    local leakedbyatlanta_ratio = leakedbyatlanta_pct / 100
+    leakedbyatlanta_thumb.Position = UDim2.new(leakedbyatlanta_ratio, -10, 0.5, -10)
+end
+
+leakedbyatlanta_track.InputBegan:Connect(function(leakedbyatlanta_inp)
+    if leakedbyatlanta_inp.UserInputType == Enum.UserInputType.MouseButton1 or leakedbyatlanta_inp.UserInputType == Enum.UserInputType.Touch then
+        leakedbyatlanta_manual = true
+        leakedbyatlanta_dragging = true
+        local leakedbyatlanta_r = math.clamp((leakedbyatlanta_inp.Position.X - leakedbyatlanta_track.AbsolutePosition.X) / leakedbyatlanta_track.AbsoluteSize.X, 0, 1)
+        leakedbyatlanta_updateslider(leakedbyatlanta_r * 100)
+    end
+end)
+
+leakedbyatlanta_services3.InputChanged:Connect(function(leakedbyatlanta_inp)
+    if leakedbyatlanta_dragging and (leakedbyatlanta_inp.UserInputType == Enum.UserInputType.MouseMovement or leakedbyatlanta_inp.UserInputType == Enum.UserInputType.Touch) then
+        local leakedbyatlanta_r = math.clamp((leakedbyatlanta_inp.Position.X - leakedbyatlanta_track.AbsolutePosition.X) / leakedbyatlanta_track.AbsoluteSize.X, 0, 1)
+        leakedbyatlanta_updateslider(leakedbyatlanta_r * 100)
+    end
+end)
+
+leakedbyatlanta_services3.InputEnded:Connect(function(leakedbyatlanta_inp)
+    if leakedbyatlanta_inp.UserInputType == Enum.UserInputType.MouseButton1 or leakedbyatlanta_inp.UserInputType == Enum.UserInputType.Touch then
+        leakedbyatlanta_dragging = false
+    end
+end)
+
+local function leakedbyatlanta_pingbase(leakedbyatlanta_p)
+    if leakedbyatlanta_p <= 30 then return 91
+    elseif leakedbyatlanta_p <= 70 then return 92
+    elseif leakedbyatlanta_p <= 120 then return 93
+    else return 94 end
+end
+
+leakedbyatlanta_services4.Heartbeat:Connect(function()
+    if not leakedbyatlanta_manual then
+        local leakedbyatlanta_p = leakedbyatlanta_player:GetNetworkPing() * 1000
+        local leakedbyatlanta_b = leakedbyatlanta_pingbase(leakedbyatlanta_p)
+        leakedbyatlanta_updateslider(leakedbyatlanta_bump and leakedbyatlanta_b + 1 or leakedbyatlanta_b)
+    end
+end)
+
+local function leakedbyatlanta_usepotion()
+    local leakedbyatlanta_bp = leakedbyatlanta_player:FindFirstChild("Backpack")
+    local leakedbyatlanta_ch = leakedbyatlanta_player.Character
+    if not leakedbyatlanta_bp or not leakedbyatlanta_ch then return end
+    local leakedbyatlanta_pot = leakedbyatlanta_bp:FindFirstChild("Giant Potion") or leakedbyatlanta_ch:FindFirstChild("Giant Potion")
+    if leakedbyatlanta_pot and leakedbyatlanta_pot:IsA("Tool") then
+        leakedbyatlanta_pot.Parent = leakedbyatlanta_ch
+        task.wait(0.1)
+        leakedbyatlanta_pot:Activate()
+        task.wait(0.1)
+    end
+end
+
+local leakedbyatlanta_bottom = Instance.new("Frame")
+leakedbyatlanta_bottom.Name = "BottomWindow"
+leakedbyatlanta_bottom.Size = UDim2.new(0, 260, 0, 50)
+leakedbyatlanta_bottom.Position = UDim2.new(0.5, -130, 1, -125)
+leakedbyatlanta_bottom.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+leakedbyatlanta_bottom.BorderSizePixel = 0
+leakedbyatlanta_bottom.Active = true
+leakedbyatlanta_bottom.Parent = leakedbyatlanta_gui
+
+Instance.new("UICorner", leakedbyatlanta_bottom).CornerRadius = UDim.new(0, 10)
+
+local leakedbyatlanta_stroke2 = Instance.new("UIStroke")
+leakedbyatlanta_stroke2.Thickness = 2
+leakedbyatlanta_stroke2.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+leakedbyatlanta_stroke2.Color = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_stroke2.Parent = leakedbyatlanta_bottom
+
+local leakedbyatlanta_grad2 = Instance.new("UIGradient")
+leakedbyatlanta_grad2.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(10, 10, 10)),
+    ColorSequenceKeypoint.new(0.25, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(10, 10, 10)),
+    ColorSequenceKeypoint.new(0.75, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 10, 10)),
+})
+leakedbyatlanta_grad2.Parent = leakedbyatlanta_stroke2
+
+local leakedbyatlanta_bartitle = Instance.new("TextLabel")
+leakedbyatlanta_bartitle.Name = "BarTitle"
+leakedbyatlanta_bartitle.Text = "Flash TP"
+leakedbyatlanta_bartitle.Font = Enum.Font.GothamBold
+leakedbyatlanta_bartitle.TextSize = 11
+leakedbyatlanta_bartitle.TextColor3 = Color3.fromRGB(180, 180, 180)
+leakedbyatlanta_bartitle.TextXAlignment = Enum.TextXAlignment.Left
+leakedbyatlanta_bartitle.Size = UDim2.new(0.5, 0, 0, 20)
+leakedbyatlanta_bartitle.Position = UDim2.new(0.06, 0, 0, 4)
+leakedbyatlanta_bartitle.BackgroundTransparency = 1
+leakedbyatlanta_bartitle.Parent = leakedbyatlanta_bottom
+
+local leakedbyatlanta_barpct = Instance.new("TextLabel")
+leakedbyatlanta_barpct.Name = "BarPercent"
+leakedbyatlanta_barpct.Text = "0%"
+leakedbyatlanta_barpct.Font = Enum.Font.GothamBold
+leakedbyatlanta_barpct.TextSize = 11
+leakedbyatlanta_barpct.TextColor3 = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_barpct.TextXAlignment = Enum.TextXAlignment.Right
+leakedbyatlanta_barpct.Size = UDim2.new(0.4, 0, 0, 20)
+leakedbyatlanta_barpct.Position = UDim2.new(0.54, 0, 0, 4)
+leakedbyatlanta_barpct.BackgroundTransparency = 1
+leakedbyatlanta_barpct.Parent = leakedbyatlanta_bottom
+
+local leakedbyatlanta_progbg = Instance.new("Frame")
+leakedbyatlanta_progbg.Name = "ProgressBarBg"
+leakedbyatlanta_progbg.Size = UDim2.new(0.88, 0, 0, 12)
+leakedbyatlanta_progbg.Position = UDim2.new(0.06, 0, 0, 28)
+leakedbyatlanta_progbg.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+leakedbyatlanta_progbg.BorderSizePixel = 0
+leakedbyatlanta_progbg.Parent = leakedbyatlanta_bottom
+
+Instance.new("UICorner", leakedbyatlanta_progbg).CornerRadius = UDim.new(0, 6)
+
+local leakedbyatlanta_progfill = Instance.new("Frame")
+leakedbyatlanta_progfill.Name = "ProgressFill"
+leakedbyatlanta_progfill.Size = UDim2.new(0, 0, 1, 0)
+leakedbyatlanta_progfill.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+leakedbyatlanta_progfill.BorderSizePixel = 0
+leakedbyatlanta_progfill.Parent = leakedbyatlanta_progbg
+
+Instance.new("UICorner", leakedbyatlanta_progfill).CornerRadius = UDim.new(0, 6)
+
+leakedbyatlanta_services5.PromptButtonHoldBegan:Connect(function(leakedbyatlanta_prompt)
+    if not leakedbyatlanta_flashcheck() then return end
+    if leakedbyatlanta_active[leakedbyatlanta_prompt] then return end
+    leakedbyatlanta_active[leakedbyatlanta_prompt] = true
+    local leakedbyatlanta_start = os.clock()
+    local leakedbyatlanta_fired = false
+
+    if leakedbyatlanta_potioncheck() then
+        leakedbyatlanta_usepotion()
+    end
+
+    local leakedbyatlanta_conn
+    leakedbyatlanta_conn = leakedbyatlanta_services4.PreRender:Connect(function()
+        if not leakedbyatlanta_prompt or not leakedbyatlanta_prompt.Parent then
+            leakedbyatlanta_conn:Disconnect()
+            leakedbyatlanta_active[leakedbyatlanta_prompt] = nil
+            leakedbyatlanta_barpct.Text = "0%"
+            leakedbyatlanta_progfill.Size = UDim2.new(0, 0, 1, 0)
+            return
+        end
+
+        local leakedbyatlanta_elapsed = os.clock() - leakedbyatlanta_start
+        local leakedbyatlanta_progress = math.clamp(leakedbyatlanta_elapsed / leakedbyatlanta_prompt.HoldDuration, 0, 1)
+        leakedbyatlanta_barpct.Text = math.floor(leakedbyatlanta_progress * 100) .. "%"
+        leakedbyatlanta_progfill.Size = UDim2.new(leakedbyatlanta_progress, 0, 1, 0)
+
+        if not leakedbyatlanta_fired and leakedbyatlanta_progress >= (leakedbyatlanta_pct / 100) then
+            leakedbyatlanta_fired = true
+            leakedbyatlanta_conn:Disconnect()
+            leakedbyatlanta_active[leakedbyatlanta_prompt] = nil
+            leakedbyatlanta_bump = not leakedbyatlanta_bump
+            local leakedbyatlanta_ch = leakedbyatlanta_player.Character
+            local leakedbyatlanta_tool = leakedbyatlanta_ch and leakedbyatlanta_ch:FindFirstChildOfClass("Tool")
+            if leakedbyatlanta_tool then leakedbyatlanta_tool:Activate() end
+        end
+    end)
+
+    leakedbyatlanta_prompt.PromptButtonHoldEnded:Connect(function()
+        if not leakedbyatlanta_fired then
+            leakedbyatlanta_conn:Disconnect()
+            leakedbyatlanta_active[leakedbyatlanta_prompt] = nil
+        end
+        leakedbyatlanta_barpct.Text = "0%"
+        leakedbyatlanta_progfill.Size = UDim2.new(0, 0, 1, 0)
+    end)
+end)
+
+local leakedbyatlanta_tpgui = Instance.new("ScreenGui")
+leakedbyatlanta_tpgui.Name = "WantedFlashTP_UI"
+leakedbyatlanta_tpgui.ResetOnSpawn = false
+leakedbyatlanta_tpgui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+leakedbyatlanta_tpgui.Parent = leakedbyatlanta_pgui
+
+local leakedbyatlanta_tpframe = Instance.new("Frame")
+leakedbyatlanta_tpframe.Name = "MainFrame"
+leakedbyatlanta_tpframe.Size = UDim2.new(0, 320, 0, 75)
+leakedbyatlanta_tpframe.Position = UDim2.new(0.5, -160, 0, 15)
+leakedbyatlanta_tpframe.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+leakedbyatlanta_tpframe.BorderSizePixel = 0
+leakedbyatlanta_tpframe.Parent = leakedbyatlanta_tpgui
+
+Instance.new("UICorner", leakedbyatlanta_tpframe).CornerRadius = UDim.new(0, 12)
+
+local leakedbyatlanta_stroke3 = Instance.new("UIStroke")
+leakedbyatlanta_stroke3.Thickness = 3
+leakedbyatlanta_stroke3.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+leakedbyatlanta_stroke3.Color = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_stroke3.Parent = leakedbyatlanta_tpframe
+
+local leakedbyatlanta_grad3 = Instance.new("UIGradient")
+leakedbyatlanta_grad3.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 0, 0)),
+    ColorSequenceKeypoint.new(0.25, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0, 0, 0)),
+    ColorSequenceKeypoint.new(0.75, Color3.fromRGB(255, 255, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 0, 0)),
+})
+leakedbyatlanta_grad3.Parent = leakedbyatlanta_stroke3
+
+local leakedbyatlanta_tptitle = Instance.new("TextLabel")
+leakedbyatlanta_tptitle.Name = "TitleLabel"
+leakedbyatlanta_tptitle.Text = "Wanted Flash Tp"
+leakedbyatlanta_tptitle.Font = Enum.Font.GothamBold
+leakedbyatlanta_tptitle.TextSize = 19
+leakedbyatlanta_tptitle.TextColor3 = Color3.fromRGB(240, 240, 240)
+leakedbyatlanta_tptitle.Size = UDim2.new(1, 0, 0.4, 0)
+leakedbyatlanta_tptitle.Position = UDim2.new(0, 0, 0.08, 0)
+leakedbyatlanta_tptitle.BackgroundTransparency = 1
+leakedbyatlanta_tptitle.Parent = leakedbyatlanta_tpframe
+
+local leakedbyatlanta_tpcredits = Instance.new("TextLabel")
+leakedbyatlanta_tpcredits.Name = "CreditsLabel"
+leakedbyatlanta_tpcredits.Text = "@Thunder - Wanted Hub"
+leakedbyatlanta_tpcredits.Font = Enum.Font.GothamMedium
+leakedbyatlanta_tpcredits.TextSize = 12
+leakedbyatlanta_tpcredits.TextColor3 = Color3.fromRGB(160, 160, 160)
+leakedbyatlanta_tpcredits.Size = UDim2.new(1, 0, 0.25, 0)
+leakedbyatlanta_tpcredits.Position = UDim2.new(0, 0, 0.46, 0)
+leakedbyatlanta_tpcredits.BackgroundTransparency = 1
+leakedbyatlanta_tpcredits.Parent = leakedbyatlanta_tpframe
+
+local leakedbyatlanta_tpstats = Instance.new("TextLabel")
+leakedbyatlanta_tpstats.Name = "StatsLabel"
+leakedbyatlanta_tpstats.Text = "FPS: ...  PING: ...ms"
+leakedbyatlanta_tpstats.Font = Enum.Font.GothamBold
+leakedbyatlanta_tpstats.TextSize = 13
+leakedbyatlanta_tpstats.TextColor3 = Color3.fromRGB(255, 255, 255)
+leakedbyatlanta_tpstats.Size = UDim2.new(1, 0, 0.25, 0)
+leakedbyatlanta_tpstats.Position = UDim2.new(0, 0, 0.72, 0)
+leakedbyatlanta_tpstats.BackgroundTransparency = 1
+leakedbyatlanta_tpstats.Parent = leakedbyatlanta_tpframe
+
+local leakedbyatlanta_fpsacc, leakedbyatlanta_fpscnt = 0, 0
+
+leakedbyatlanta_services4.RenderStepped:Connect(function(leakedbyatlanta_dt)
+    leakedbyatlanta_fpsacc = leakedbyatlanta_fpsacc + (1 / leakedbyatlanta_dt)
+    leakedbyatlanta_fpscnt = leakedbyatlanta_fpscnt + 1
+end)
+
+task.spawn(function()
+    while leakedbyatlanta_tpstats and leakedbyatlanta_tpstats.Parent do
+        local leakedbyatlanta_fps = leakedbyatlanta_fpscnt > 0 and math.floor(leakedbyatlanta_fpsacc / leakedbyatlanta_fpscnt) or 0
+        local leakedbyatlanta_ping = math.floor(leakedbyatlanta_services6.Network.ServerStatsItem["Data Ping"]:GetValue())
+        leakedbyatlanta_tpstats.Text = string.format("FPS: %d  PING: %dms", leakedbyatlanta_fps, leakedbyatlanta_ping)
+        leakedbyatlanta_fpsacc, leakedbyatlanta_fpscnt = 0, 0
+        task.wait(0.5)
+    end
+end)
+
+local leakedbyatlanta_grads = {leakedbyatlanta_grad1, leakedbyatlanta_grad2, leakedbyatlanta_grad3}
+local leakedbyatlanta_speed = 0.75
+
+leakedbyatlanta_services4.RenderStepped:Connect(function()
+    for _, leakedbyatlanta_g in ipairs(leakedbyatlanta_grads) do
+        leakedbyatlanta_g.Rotation = (leakedbyatlanta_g.Rotation + leakedbyatlanta_speed) % 360
+    end
+end)
+
+local function leakedbyatlanta_makedrag(leakedbyatlanta_frame)
+    local leakedbyatlanta_d, leakedbyatlanta_di, leakedbyatlanta_ds, leakedbyatlanta_sp
+
+    leakedbyatlanta_frame.InputBegan:Connect(function(leakedbyatlanta_inp)
+        if leakedbyatlanta_inp.UserInputType == Enum.UserInputType.MouseButton1 or leakedbyatlanta_inp.UserInputType == Enum.UserInputType.Touch then
+            leakedbyatlanta_d = true
+            leakedbyatlanta_ds = leakedbyatlanta_inp.Position
+            leakedbyatlanta_sp = leakedbyatlanta_frame.Position
+            leakedbyatlanta_inp.Changed:Connect(function()
+                if leakedbyatlanta_inp.UserInputState == Enum.UserInputState.End then
+                    leakedbyatlanta_d = false
+                end
+            end)
+        end
+    end)
+
+    leakedbyatlanta_frame.InputChanged:Connect(function(leakedbyatlanta_inp)
+        if leakedbyatlanta_inp.UserInputType == Enum.UserInputType.MouseMovement or leakedbyatlanta_inp.UserInputType == Enum.UserInputType.Touch then
+            leakedbyatlanta_di = leakedbyatlanta_inp
+        end
+    end)
+
+    leakedbyatlanta_services3.InputChanged:Connect(function(leakedbyatlanta_inp)
+        if leakedbyatlanta_inp == leakedbyatlanta_di and leakedbyatlanta_d then
+            local leakedbyatlanta_delta = leakedbyatlanta_inp.Position - leakedbyatlanta_ds
+            leakedbyatlanta_frame.Position = UDim2.new(leakedbyatlanta_sp.X.Scale, leakedbyatlanta_sp.X.Offset + leakedbyatlanta_delta.X, leakedbyatlanta_sp.Y.Scale, leakedbyatlanta_sp.Y.Offset + leakedbyatlanta_delta.Y)
+        end
+    end)
+end
+
+leakedbyatlanta_makedrag(leakedbyatlanta_main)
+
+leakedbyatlanta_close.MouseButton1Click:Connect(function()
+    leakedbyatlanta_gui:Destroy()
+    if leakedbyatlanta_tpgui and leakedbyatlanta_tpgui.Parent then leakedbyatlanta_tpgui:Destroy() end
+end)
+
+end
